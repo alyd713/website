@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slam Circuit: The Road to Final Bell | Puku Games</title>
+
+  <!-- SEO & Social Meta -->
+  <meta name="description" content="A late-90s style wrestling roguelite brawler. Live a whole career — from the bingo hall to the World Title. Every choice sticks. When you retire, leave something for your next wrestler." />
+  <meta property="og:title" content="Slam Circuit: The Road to Final Bell" />
+  <meta property="og:description" content="Live a whole career. From the bingo hall to the World Title — every choice sticks. When you retire, leave something for your next wrestler." />
+  <meta property="og:image" content="https://pukugames.net/assets/puku-games-banner-2.jpg" />
+  <meta property="og:url" content="https://pukugames.net" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Slam Circuit: The Road to Final Bell" />
+  <meta name="twitter:description" content="A late-90s style wrestling roguelite brawler. Every choice sticks." />
+  <meta name="twitter:image" content="https://pukugames.net/assets/puku-games-banner-2.jpg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       ROOT VARIABLES
+    ============================================= */
+    :root {
+      --bg-deep:       #050512;
+      --bg-indigo:     #0B1B3D;
+      --cyan-neon:     #33E5FF;
+      --magenta-neon:  #FF1493;
+      --sunset-orange: #FF6E27;
+      --golden-rose:   #FF9E59;
+      --text-primary:  #F8FAFC;
+      --text-muted:    #94A3B8;
+
+      --glow-cyan:    0 0 8px #33E5FF, 0 0 20px #33E5FF55, 0 0 40px #33E5FF22;
+      --glow-magenta: 0 0 8px #FF1493, 0 0 20px #FF149355, 0 0 40px #FF149322;
+      --glow-orange:  0 0 8px #FF6E27, 0 0 20px #FF6E2755;
+    }
+
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img, video {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* =============================================
+       REDUCED MOTION
+    ============================================= */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .grid-floor {
+        display: none;
+      }
+    }
+
+    /* =============================================
+       UTILITY
+    ============================================= */
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =============================================
+       STICKY HEADER
+    ============================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 5, 18, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(51, 229, 255, 0.15);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+      gap: 24px;
+    }
+
+    /* Logo */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .logo-mascots-gif {
+      height: 60px;
+      width: auto;
+      display: block;
+      mix-blend-mode: screen;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%),
+                          linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+      -webkit-mask-composite: destination-in;
+      mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%),
+                  linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+      mask-composite: intersect;
+    }
+
+    .logo-img {
+      height: 72px;
+      width: auto;
+      display: block;
+    }
+
+    /* Nav */
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan-neon);
+    }
+
+    /* Header right */
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-icons a {
+      color: var(--text-muted);
+      font-size: 18px;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+    }
+
+    .social-icons a:hover {
+      color: var(--cyan-neon);
+    }
+
+    /* Mobile menu toggle */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text-primary);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav drawer */
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      background: rgba(5, 5, 18, 0.97);
+      border-top: 1px solid rgba(51, 229, 255, 0.1);
+      padding: 20px 24px;
+      gap: 20px;
+    }
+
+    .mobile-nav.open {
+      display: flex;
+    }
+
+    .mobile-nav a {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .mobile-nav a:hover {
+      color: var(--cyan-neon);
+    }
+
+    /* =============================================
+       BUTTONS
+    ============================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      padding: 11px 22px;
+      cursor: pointer;
+      transition: box-shadow 0.25s, transform 0.15s;
+      white-space: nowrap;
+      border: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-cyan {
+      background: var(--cyan-neon);
+      color: var(--bg-deep);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .btn-cyan:hover {
+      box-shadow: 0 0 12px #33E5FF, 0 0 32px #33E5FF88, 0 0 60px #33E5FF44;
+    }
+
+    .btn-magenta {
+      background: transparent;
+      color: var(--magenta-neon);
+      border: 2px solid var(--magenta-neon);
+      box-shadow: var(--glow-magenta);
+    }
+
+    .btn-magenta:hover {
+      background: rgba(255, 20, 147, 0.1);
+      box-shadow: 0 0 12px #FF1493, 0 0 32px #FF149388, 0 0 60px #FF149344;
+    }
+
+    .btn-sm {
+      font-size: 11px;
+      padding: 8px 16px;
+    }
+
+    /* =============================================
+       HERO SECTION
+    ============================================= */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 80px 0 60px;
+      min-height: calc(100vh - 64px);
+      display: flex;
+      align-items: center;
+    }
+
+    /* Perspective grid floor */
+    .grid-floor {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200%;
+      height: 55%;
+      background-image:
+        linear-gradient(rgba(51, 229, 255, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(51, 229, 255, 0.12) 1px, transparent 1px);
+      background-size: 60px 60px;
+      transform-origin: bottom center;
+      transform: translateX(-50%) perspective(600px) rotateX(60deg);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Ambient glow blobs */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      left: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255, 20, 147, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 50px;
+      right: -80px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(51, 229, 255, 0.1) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    /* Hero left */
+    .hero-eyebrow {
+      display: inline-block;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--magenta-neon);
+      border: 1px solid var(--magenta-neon);
+      border-radius: 3px;
+      padding: 5px 12px;
+      margin-bottom: 20px;
+      box-shadow: var(--glow-magenta);
+    }
+
+    .hero-title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: clamp(44px, 7vw, 80px);
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, var(--magenta-neon) 0%, var(--golden-rose) 50%, var(--sunset-orange) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: clamp(14px, 2.2vw, 20px);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan-neon);
+      text-shadow: var(--glow-cyan);
+      margin-bottom: 24px;
+    }
+
+    .hero-pitch {
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      max-width: 480px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      font-size: 13px;
+      color: var(--text-muted);
+      background: rgba(11, 27, 61, 0.7);
+      border: 1px solid rgba(51, 229, 255, 0.2);
+      border-radius: 20px;
+      padding: 5px 14px;
+    }
+
+    .pill::before {
+      content: '✓ ';
+      color: var(--cyan-neon);
+    }
+
+    /* Hero right — CRT monitor */
+    .crt-frame {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--cyan-neon);
+      box-shadow: var(--glow-cyan), inset 0 0 40px rgba(51, 229, 255, 0.05);
+      aspect-ratio: 16 / 9;
+      background: var(--bg-indigo);
+    }
+
+    .crt-frame video,
+    .crt-frame .crt-placeholder {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-logo-img {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      display: block;
+      margin-bottom: 24px;
+    }
+
+    .crt-placeholder-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 20px;
+    }
+
+    /* Scanline overlay */
+    .crt-scanlines {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.18) 2px,
+        rgba(0, 0, 0, 0.18) 4px
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Pulsing corner accent */
+    .crt-corner {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: var(--cyan-neon);
+      border-style: solid;
+      z-index: 3;
+      animation: pulse-corner 2s ease-in-out infinite;
+    }
+
+    .crt-corner.tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
+    .crt-corner.tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; }
+    .crt-corner.bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
+    .crt-corner.br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
+
+    @keyframes pulse-corner {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .crt-label {
+      position: absolute;
+      bottom: 10px;
+      right: 14px;
+      z-index: 3;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: rgba(51, 229, 255, 0.5);
+      text-transform: uppercase;
+    }
+
+    /* =============================================
+       FEATURES SECTION
+    ============================================= */
+    .features {
+      padding: 100px 0;
+    }
+
+    .section-label {
+      text-align: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--magenta-neon);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: clamp(28px, 4vw, 42px);
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 56px;
+      letter-spacing: 0.04em;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: rgba(11, 27, 61, 0.7);
+      border: 1px solid rgba(51, 229, 255, 0.15);
+      border-radius: 10px;
+      padding: 36px 28px;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card-cyan:hover {
+      border-color: var(--cyan-neon);
+      box-shadow: 0 8px 40px rgba(51, 229, 255, 0.15);
+    }
+
+    .card-magenta:hover {
+      border-color: var(--magenta-neon);
+      box-shadow: 0 8px 40px rgba(255, 20, 147, 0.15);
+    }
+
+    .card-orange:hover {
+      border-color: var(--sunset-orange);
+      box-shadow: 0 8px 40px rgba(255, 110, 39, 0.15);
+    }
+
+    .card-icon {
+      font-size: 36px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .card-title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .card-cyan .card-title  { color: var(--cyan-neon); }
+    .card-magenta .card-title { color: var(--magenta-neon); }
+    .card-orange .card-title  { color: var(--sunset-orange); }
+
+    .card-body {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    /* =============================================
+       CLIP PREVIEWS
+    ============================================= */
+    .clips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .clip-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg-indigo);
+    }
+
+    .clip-cyan .clip-frame {
+      border: 2px solid var(--cyan-neon);
+      box-shadow: 0 0 12px rgba(51, 229, 255, 0.2);
+    }
+
+    .clip-magenta .clip-frame {
+      border: 2px solid var(--magenta-neon);
+      box-shadow: 0 0 12px rgba(255, 20, 147, 0.2);
+    }
+
+    .clip-orange .clip-frame {
+      border: 2px solid var(--sunset-orange);
+      box-shadow: 0 0 12px rgba(255, 110, 39, 0.2);
+    }
+
+    .clip-cyan .crt-corner    { border-color: var(--cyan-neon); }
+    .clip-magenta .crt-corner { border-color: var(--magenta-neon); }
+    .clip-orange .crt-corner  { border-color: var(--sunset-orange); }
+
+    .clip-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .clip-icon {
+      font-size: 28px;
+      opacity: 0.5;
+      display: block;
+    }
+
+    .clip-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .clip-cyan .clip-label    { color: var(--cyan-neon); }
+    .clip-magenta .clip-label { color: var(--magenta-neon); }
+    .clip-orange .clip-label  { color: var(--sunset-orange); }
+
+    .clip-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .clip-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+    }
+
+    @media (max-width: 900px) {
+      .clips-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin: 32px auto 0;
+      }
+    }
+
+    /* =============================================
+       NEWSLETTER / COMMUNITY SECTION
+    ============================================= */
+    .community {
+      padding: 80px 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(11, 27, 61, 0.5) 50%, transparent 100%);
+      border-top: 1px solid rgba(255, 20, 147, 0.1);
+      border-bottom: 1px solid rgba(255, 20, 147, 0.1);
+    }
+
+    .community-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .community-title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: clamp(24px, 3.5vw, 36px);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .community-sub {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .newsletter-form input[type="email"] {
+      flex: 1;
+      min-width: 240px;
+      background: rgba(11, 27, 61, 0.8);
+      border: 1px solid rgba(51, 229, 255, 0.3);
+      border-radius: 4px;
+      padding: 12px 18px;
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .newsletter-form input[type="email"]::placeholder {
+      color: var(--text-muted);
+    }
+
+    .newsletter-form input[type="email"]:focus {
+      border-color: var(--cyan-neon);
+      box-shadow: 0 0 0 3px rgba(51, 229, 255, 0.12);
+    }
+
+    .newsletter-form .form-error {
+      width: 100%;
+      font-size: 13px;
+      color: var(--magenta-neon);
+      display: none;
+      text-align: left;
+    }
+
+    .newsletter-form .form-error.visible {
+      display: block;
+    }
+
+    .form-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    .site-footer {
+      padding: 40px 0;
+      border-top: 1px solid rgba(51, 229, 255, 0.1);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--cyan-neon);
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      text-align: right;
+    }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 900px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links,
+      .header-right .social-icons {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .header-right .btn {
+        display: none;
+      }
+
+      .hero {
+        padding: 48px 0 40px;
+        min-height: auto;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .crt-frame {
+        order: -1;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-copy {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-cta {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       STICKY HEADER
+  ============================================================ -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+
+        <!-- Logo -->
+        <a href="#" class="logo" aria-label="Puku Games — home">
+          <img src="assets/puku-games-logo-transparent.png" alt="Puku Games" class="logo-img" />
+        </a>
+
+        <!-- Desktop nav -->
+        <nav aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#community">Community</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <!-- Header right -->
+        <div class="header-right">
+          <div class="social-icons" aria-label="Social links">            <a href="https://discord.com/users/1586951050009518133" aria-label="Discord" target="_blank" rel="noopener noreferrer">
+              <!-- Discord icon -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+              </svg>
+            </a>
+            <a href="https://www.youtube.com/channel/UCzJ0s1qYnNWoE1wqxydKpUQ" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
+              <!-- YouTube icon -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+            </a>
+            <a href="https://www.twitch.tv/pukugames" aria-label="Twitch" target="_blank" rel="noopener noreferrer">
+              <!-- Twitch icon -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/>
+              </svg>
+            </a>
+          </div>
+          <a href="#" class="btn btn-cyan btn-sm">Wishlist on Steam</a>
+          <img src="assets/puku-games-mascots-running.gif" alt="" class="logo-mascots-gif" aria-hidden="true" />
+        </div>
+
+        <!-- Mobile menu toggle -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Mobile nav drawer -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="#hero">Home</a>
+      <a href="#features">Features</a>
+      <a href="#community">Community</a>
+      <a href="#faq">FAQ</a>
+      <a href="#" class="btn btn-cyan btn-sm" style="margin-top:8px; width:fit-content;">Wishlist on Steam</a>
+    </nav>
+  </header>
+
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="hero" id="hero">
+    <div class="grid-floor" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="hero-inner">
+
+        <!-- Left column -->
+        <div class="hero-left">
+          <span class="hero-eyebrow">Puku Games Presents</span>
+          <img
+            src="assets/slam-circuit-logo-transparent.png"
+            alt="Slam Circuit: The Road to Final Bell"
+            class="hero-logo-img"
+          />
+          <p class="hero-pitch">
+            It's a wrestling game where you live a whole career. Start in a bingo hall, navigate non-stop roguelite action across branching tours, and fight your way to the World Title. Every choice sticks. When you retire, leave something behind for your next wrestler.
+          </p>
+          <div class="hero-cta">
+            <a href="#" class="btn btn-cyan">Wishlist on Steam</a>
+            <a href="#" class="btn btn-magenta">Watch Trailer</a>
+          </div>
+          <div class="feature-pills">
+            <span class="pill">Non-Stop Roguelite Action</span>
+            <span class="pill">Branching Tour Choices</span>
+            <span class="pill">Reversal-Chain Combat</span>
+            <span class="pill">Legacy System</span>
+          </div>
+        </div>
+
+        <!-- Right column — CRT monitor -->
+        <div class="hero-right">
+          <div class="crt-frame">
+            <!-- Swap this placeholder div for a <video> tag when you have footage -->
+            <img
+              src="assets/slam-circuit-logo-wide-animated-upgraded.gif"
+              alt="Slam Circuit"
+              class="crt-placeholder-img"
+            />
+            <div class="crt-scanlines" aria-hidden="true"></div>
+            <div class="crt-corner tl" aria-hidden="true"></div>
+            <div class="crt-corner tr" aria-hidden="true"></div>
+            <div class="crt-corner bl" aria-hidden="true"></div>
+            <div class="crt-corner br" aria-hidden="true"></div>
+            <span class="crt-label" aria-hidden="true">SC-01 LIVE</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FEATURES
+  ============================================================ -->
+  <section class="features" id="features">
+    <div class="container">
+      <p class="section-label">What You Get</p>
+      <h2 class="section-title">Three Reasons to Step In the Ring</h2>
+
+      <div class="cards-grid">
+
+        <div class="card card-cyan">
+          <span class="card-icon" aria-hidden="true">🗺️</span>
+          <h3 class="card-title">Non-Stop Roguelite Action</h3>
+          <p class="card-body">
+            Start in a local bingo hall and fight through multi-match tours with branching forks — stipulation matches, Mystery Doors, and backstage dilemmas your rivals remember. Every run plays differently.
+          </p>
+        </div>
+
+        <div class="card card-magenta">
+          <span class="card-icon" aria-hidden="true">🥊</span>
+          <h3 class="card-title">Arcade Wrestling Combat</h3>
+          <p class="card-body">
+            Fast hits, grabs, reversal chains, Rope Breaks, and Hot Tags inspired by late-90s wrestling classics. Easy to pick up for beginners, with Fired Up swings and deep momentum for seasoned players.
+          </p>
+        </div>
+
+        <div class="card card-orange">
+          <span class="card-icon" aria-hidden="true">🏆</span>
+          <h3 class="card-title">Move Drafting &amp; Legacy</h3>
+          <p class="card-body">
+            Draft and trade moves between matches, evolve your wrestler's style, and chase the World Title. When your career ends, retire and pass down your signature move, your boots, or your reputation to the next contender.
+          </p>
+        </div>
+
+      </div><!-- end cards-grid -->
+
+      <!-- Clip previews -->
+      <div class="clips-grid">
+
+        <div class="clip-block clip-cyan">
+          <div class="clip-frame">
+            <div class="clip-placeholder">
+              <span class="clip-icon" aria-hidden="true">🎬</span>
+              <span class="clip-label">Tour Choice Dilemma</span>
+              <span class="clip-desc">A backstage fork — risk/reward in action</span>
+            </div>
+            <div class="crt-scanlines" aria-hidden="true"></div>
+            <div class="crt-corner tl" aria-hidden="true"></div>
+            <div class="crt-corner tr" aria-hidden="true"></div>
+            <div class="crt-corner bl" aria-hidden="true"></div>
+            <div class="crt-corner br" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="clip-block clip-magenta">
+          <div class="clip-frame">
+            <div class="clip-placeholder">
+              <span class="clip-icon" aria-hidden="true">🎬</span>
+              <span class="clip-label">Reversal to Finisher</span>
+              <span class="clip-desc">Reversal chain into a rope break near-fall</span>
+            </div>
+            <div class="crt-scanlines" aria-hidden="true"></div>
+            <div class="crt-corner tl" aria-hidden="true"></div>
+            <div class="crt-corner tr" aria-hidden="true"></div>
+            <div class="crt-corner bl" aria-hidden="true"></div>
+            <div class="crt-corner br" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="clip-block clip-orange">
+          <div class="clip-frame">
+            <div class="clip-placeholder">
+              <span class="clip-icon" aria-hidden="true">🎬</span>
+              <span class="clip-label">Hot Tag &amp; Run-In</span>
+              <span class="clip-desc">Tag sequence and legacy handoff moment</span>
+            </div>
+            <div class="crt-scanlines" aria-hidden="true"></div>
+            <div class="crt-corner tl" aria-hidden="true"></div>
+            <div class="crt-corner tr" aria-hidden="true"></div>
+            <div class="crt-corner bl" aria-hidden="true"></div>
+            <div class="crt-corner br" aria-hidden="true"></div>
+          </div>
+        </div>
+
+      </div><!-- end clips-grid -->
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       COMMUNITY / NEWSLETTER
+  ============================================================ -->
+  <section class="community" id="community">
+    <div class="container">
+      <div class="community-inner">
+        <h2 class="community-title">Join the Slam Circuit</h2>
+        <p class="community-sub">
+          Sign up for dev updates, tour choice dilemmas, reversal clips, and future playtest announcements.
+        </p>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <input
+            type="email"
+            id="emailInput"
+            name="email"
+            placeholder="your@email.com"
+            autocomplete="email"
+            aria-label="Email address"
+            required
+          />
+          <span class="form-error" id="formError" role="alert">Please enter a valid email address.</span>
+          <button type="submit" class="btn btn-magenta">Subscribe</button>
+        </form>
+        <p class="form-note">No spam. Unsubscribe any time.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FAQ
+  ============================================================ -->
+  <section style="padding: 80px 0;" id="faq">
+    <div class="container">
+      <p class="section-label">Questions</p>
+      <h2 class="section-title">FAQ</h2>
+
+      <div style="max-width:680px; margin:0 auto; display:flex; flex-direction:column; gap:20px;">
+
+        <div class="card card-cyan">
+          <h3 class="card-title">What is it like?</h3>
+          <p class="card-body">Like the wrestling games from the late 90s, but between the matches you have a career. You make choices, face rivals who remember what you did, and when it's over — you leave something behind for the next wrestler.</p>
+        </div>
+
+        <div class="card card-cyan">
+          <h3 class="card-title">Who is it for?</h3>
+          <p class="card-body">People who loved wrestling in the late 90s, and people who like roguelites where every run teaches you something new. If you've ever wanted one more match, this is for you.</p>
+        </div>
+
+        <div class="card card-cyan">
+          <h3 class="card-title">When is it out?</h3>
+          <p class="card-body">Currently in development — no release date yet.</p>
+        </div>
+
+        <div class="card card-cyan">
+          <h3 class="card-title">Who makes it?</h3>
+          <p class="card-body">One person, together with AI. The human decides what the game is and how it should feel. The AI writes the code. The pictures and some of the sounds are made with AI too.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <nav class="footer-links" aria-label="Footer links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">EULA / Terms</a>
+          <a href="#">Press Kit</a>
+          <a href="mailto:support@pukugames.net">support@pukugames.net</a>
+        </nav>
+        <p class="footer-copy">
+          &copy; 2026 Puku Games LLC. All rights reserved.<br>
+          Steam is a registered trademark of Valve Corporation.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav  = document.getElementById('mobileNav');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      menuToggle.classList.toggle('open', isOpen);
+      menuToggle.setAttribute('aria-expanded', isOpen);
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    });
+
+    // Close mobile nav when a link is clicked
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        menuToggle.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open menu');
+      });
+    });
+
+    // Newsletter form — basic client-side validation
+    const form      = document.getElementById('newsletterForm');
+    const emailInput = document.getElementById('emailInput');
+    const formError  = document.getElementById('formError');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = emailInput.value.trim();
+      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+
+      if (!valid) {
+        formError.classList.add('visible');
+        emailInput.focus();
+        return;
+      }
+
+      formError.classList.remove('visible');
+
+      // TODO: wire to Mailchimp / Buttondown / Formspree endpoint
+      // fetch('/api/subscribe', { method: 'POST', body: JSON.stringify({ email: val }) })
+
+      emailInput.value = '';
+      emailInput.placeholder = 'You\'re in. Thanks!';
+      setTimeout(() => { emailInput.placeholder = 'your@email.com'; }, 4000);
+    });
+  </script>
+
+</body>
+</html>
