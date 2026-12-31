@@ -239,6 +239,29 @@
       color: var(--cyan-neon);
     }
 
+    .mobile-nav-socials {
+      display: flex;
+      gap: 20px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(51, 229, 255, 0.1);
+      margin-top: 4px;
+    }
+
+    .mobile-nav-socials a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text-muted);
+      text-transform: none;
+      letter-spacing: 0;
+      transition: color 0.2s;
+    }
+
+    .mobile-nav-socials a:hover {
+      color: var(--cyan-neon);
+    }
+
     /* =============================================
        BUTTONS
     ============================================= */
@@ -458,10 +481,25 @@
     }
 
     .crt-placeholder-img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: contain;
       padding: 20px;
+    }
+
+    .crt-frame .crt-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .is-hidden {
+      display: none !important;
     }
 
     /* Scanline overlay */
@@ -545,6 +583,16 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
+    }
+
+    .card-clip-pair {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card-clip-pair .card {
+      flex: 1;
     }
 
     .card {
@@ -672,20 +720,83 @@
       line-height: 1.4;
     }
 
+    .clip-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* =============================================
+       THE SHELF
+    ============================================= */
+    .shelf {
+      padding: 20px 0 100px;
+    }
+
+    .shelf-intro {
+      max-width: 640px;
+      margin: -24px auto 48px;
+      text-align: center;
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .shelf-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .shelf-item {
+      margin: 0;
+    }
+
+    .shelf-item-wide {
+      grid-column: 1 / -1;
+    }
+
+    .shelf-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid var(--sunset-orange);
+      box-shadow: 0 0 16px rgba(255, 110, 39, 0.25);
+      background: var(--bg-indigo);
+    }
+
+    .shelf-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .shelf-item figcaption {
+      margin-top: 12px;
+      text-align: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sunset-orange);
+    }
+
+    @media (max-width: 700px) {
+      .shelf-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .clip-frame video {
       width: 100%;
       height: 100%;
       object-fit: cover;
       position: absolute;
       inset: 0;
-    }
-
-    @media (max-width: 900px) {
-      .clips-grid {
-        grid-template-columns: 1fr;
-        max-width: 480px;
-        margin: 32px auto 0;
-      }
     }
 
     /* =============================================
@@ -936,6 +1047,20 @@
       <a href="#community">Community</a>
       <a href="#faq">FAQ</a>
       <a href="#" class="btn btn-cyan btn-sm" style="margin-top:8px; width:fit-content;">Wishlist on Steam</a>
+      <div class="mobile-nav-socials">
+        <a href="https://discord.gg/bJH2Fw5FW" aria-label="Discord" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          Discord
+        </a>
+        <a href="https://www.youtube.com/channel/UCzJ0s1qYnNWoE1wqxydKpUQ" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          YouTube
+        </a>
+        <a href="https://www.twitch.tv/pukugames" aria-label="Twitch" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>
+          Twitch
+        </a>
+      </div>
     </nav>
   </header>
 
@@ -975,12 +1100,21 @@
         <!-- Right column — CRT monitor -->
         <div class="hero-right">
           <div class="crt-frame">
-            <!-- Swap this placeholder div for a <video> tag when you have footage -->
+            <!-- Cycles: Bounce Slam GIF, clip 1, GIF, clip 2, GIF, clip 3, repeat (see script at bottom) -->
             <img
+              id="crtGif"
               src="assets/bounce-slam-animated.gif"
               alt="Slam Circuit gameplay"
               class="crt-placeholder-img"
             />
+            <video
+              id="crtVideo"
+              class="crt-video is-hidden"
+              muted
+              playsinline
+              preload="auto"
+              aria-label="Slam Circuit gameplay clips"
+            ></video>
             <div class="crt-scanlines" aria-hidden="true"></div>
             <div class="crt-corner tl" aria-hidden="true"></div>
             <div class="crt-corner tr" aria-hidden="true"></div>
@@ -1005,82 +1139,118 @@
 
       <div class="cards-grid">
 
-        <div class="card card-cyan">
-          <span class="card-icon" aria-hidden="true">🗺️</span>
-          <h3 class="card-title">Non-Stop Roguelite Action</h3>
-          <p class="card-body">
-            Start in a local bingo hall and fight through multi-match tours with branching forks — stipulation matches, Mystery Doors, and backstage dilemmas your rivals remember. Every run plays differently.
-          </p>
+        <div class="card-clip-pair">
+          <div class="card card-cyan">
+            <span class="card-icon" aria-hidden="true">🗺️</span>
+            <h3 class="card-title">Non-Stop Roguelite Action</h3>
+            <p class="card-body">
+              Start in a local bingo hall and fight through multi-match tours with branching forks — stipulation matches, Mystery Doors, and backstage dilemmas your rivals remember. Every run plays differently.
+            </p>
+          </div>
+          <div class="clip-block clip-cyan">
+            <div class="clip-frame">
+              <div class="clip-placeholder">
+                <span class="clip-icon" aria-hidden="true">🎬</span>
+                <span class="clip-label">Tour Choice Dilemma</span>
+                <span class="clip-desc">A backstage fork — risk/reward in action</span>
+              </div>
+              <div class="crt-scanlines" aria-hidden="true"></div>
+              <div class="crt-corner tl" aria-hidden="true"></div>
+              <div class="crt-corner tr" aria-hidden="true"></div>
+              <div class="crt-corner bl" aria-hidden="true"></div>
+              <div class="crt-corner br" aria-hidden="true"></div>
+            </div>
+          </div>
         </div>
 
-        <div class="card card-magenta">
-          <span class="card-icon" aria-hidden="true">🥊</span>
-          <h3 class="card-title">Arcade Wrestling Combat</h3>
-          <p class="card-body">
-            Fast hits, grabs, reversal chains, Rope Breaks, and Hot Tags inspired by late-90s wrestling classics. Easy to pick up for beginners, with Fired Up swings and deep momentum for seasoned players.
-          </p>
+        <div class="card-clip-pair">
+          <div class="card card-magenta">
+            <span class="card-icon" aria-hidden="true">🥊</span>
+            <h3 class="card-title">Arcade Wrestling Combat</h3>
+            <p class="card-body">
+              Fast hits, grabs, reversal chains, Rope Breaks, and Hot Tags inspired by late-90s wrestling classics. Easy to pick up for beginners, with Fired Up swings and deep momentum for seasoned players.
+            </p>
+          </div>
+          <div class="clip-block clip-magenta">
+            <div class="clip-frame">
+              <div class="clip-placeholder">
+                <span class="clip-icon" aria-hidden="true">🎬</span>
+                <span class="clip-label">Reversal to Finisher</span>
+                <span class="clip-desc">Reversal chain into a rope break near-fall</span>
+              </div>
+              <div class="crt-scanlines" aria-hidden="true"></div>
+              <div class="crt-corner tl" aria-hidden="true"></div>
+              <div class="crt-corner tr" aria-hidden="true"></div>
+              <div class="crt-corner bl" aria-hidden="true"></div>
+              <div class="crt-corner br" aria-hidden="true"></div>
+            </div>
+          </div>
         </div>
 
-        <div class="card card-orange">
-          <span class="card-icon" aria-hidden="true">🏆</span>
-          <h3 class="card-title">Move Drafting &amp; Legacy</h3>
-          <p class="card-body">
-            Draft and trade moves between matches, evolve your wrestler's style, and chase the World Title. When your career ends, retire and pass down your signature move, your boots, or your reputation to the next contender.
-          </p>
+        <div class="card-clip-pair">
+          <div class="card card-orange">
+            <span class="card-icon" aria-hidden="true">🏆</span>
+            <h3 class="card-title">Move Drafting &amp; Legacy</h3>
+            <p class="card-body">
+              Draft and trade moves between matches, evolve your wrestler's style, and chase the World Title. When your career ends, retire and pass down your signature move, your boots, or your reputation to the next contender.
+            </p>
+          </div>
+          <div class="clip-block clip-orange">
+            <div class="clip-frame">
+              <img
+                src="assets/shelf-full.jpg"
+                alt="The Shelf: retired wrestlers, tag teams and signature moves boxed as collectible figures"
+                class="clip-img"
+                loading="lazy"
+              />
+              <div class="crt-scanlines" aria-hidden="true"></div>
+              <div class="crt-corner tl" aria-hidden="true"></div>
+              <div class="crt-corner tr" aria-hidden="true"></div>
+              <div class="crt-corner bl" aria-hidden="true"></div>
+              <div class="crt-corner br" aria-hidden="true"></div>
+            </div>
+          </div>
         </div>
 
       </div><!-- end cards-grid -->
 
-      <!-- Clip previews -->
-      <div class="clips-grid">
+    </div>
+  </section>
 
-        <div class="clip-block clip-cyan">
-          <div class="clip-frame">
-            <div class="clip-placeholder">
-              <span class="clip-icon" aria-hidden="true">🎬</span>
-              <span class="clip-label">Tour Choice Dilemma</span>
-              <span class="clip-desc">A backstage fork — risk/reward in action</span>
-            </div>
-            <div class="crt-scanlines" aria-hidden="true"></div>
-            <div class="crt-corner tl" aria-hidden="true"></div>
-            <div class="crt-corner tr" aria-hidden="true"></div>
-            <div class="crt-corner bl" aria-hidden="true"></div>
-            <div class="crt-corner br" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       THE SHELF
+  ============================================================ -->
+  <section class="shelf" id="shelf">
+    <div class="container">
+      <p class="section-label">Legacy</p>
+      <h2 class="section-title">Every Career Ends Up on the Shelf</h2>
+      <p class="shelf-intro">
+        When a wrestler retires, their career goes in a box. Wrestlers, tag teams, five-star matches, and signature moves each get their own collectible, and your shelf fills up with the story of every run.
+      </p>
+
+      <div class="shelf-grid">
+        <figure class="shelf-item shelf-item-wide">
+          <div class="shelf-frame">
+            <img src="assets/shelf-full.jpg" alt="The Shelf in Slam Circuit, showing boxed collectible figures of retired wrestlers, a tag team, and signature moves" loading="lazy" />
           </div>
-        </div>
+          <figcaption>Your shelf, one career at a time</figcaption>
+        </figure>
 
-        <div class="clip-block clip-magenta">
-          <div class="clip-frame">
-            <div class="clip-placeholder">
-              <span class="clip-icon" aria-hidden="true">🎬</span>
-              <span class="clip-label">Reversal to Finisher</span>
-              <span class="clip-desc">Reversal chain into a rope break near-fall</span>
-            </div>
-            <div class="crt-scanlines" aria-hidden="true"></div>
-            <div class="crt-corner tl" aria-hidden="true"></div>
-            <div class="crt-corner tr" aria-hidden="true"></div>
-            <div class="crt-corner bl" aria-hidden="true"></div>
-            <div class="crt-corner br" aria-hidden="true"></div>
+        <figure class="shelf-item">
+          <div class="shelf-frame">
+            <img src="assets/shelf-box-1.jpg" alt="A boxed five-star match figure set with two wrestlers and a ladder" loading="lazy" />
           </div>
-        </div>
+          <figcaption>A five-star match, boxed</figcaption>
+        </figure>
 
-        <div class="clip-block clip-orange">
-          <div class="clip-frame">
-            <div class="clip-placeholder">
-              <span class="clip-icon" aria-hidden="true">🎬</span>
-              <span class="clip-label">Hot Tag &amp; Run-In</span>
-              <span class="clip-desc">Tag sequence and legacy handoff moment</span>
-            </div>
-            <div class="crt-scanlines" aria-hidden="true"></div>
-            <div class="crt-corner tl" aria-hidden="true"></div>
-            <div class="crt-corner tr" aria-hidden="true"></div>
-            <div class="crt-corner bl" aria-hidden="true"></div>
-            <div class="crt-corner br" aria-hidden="true"></div>
+        <figure class="shelf-item">
+          <div class="shelf-frame">
+            <img src="assets/shelf-box-2.jpg" alt="A boxed tag team figure set called The Midnight Lights, with two wrestlers and two title belts" loading="lazy" />
           </div>
-        </div>
-
-      </div><!-- end clips-grid -->
-
+          <figcaption>A tag team, boxed</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -1194,6 +1364,60 @@
         menuToggle.setAttribute('aria-label', 'Open menu');
       });
     });
+
+    // Hero TV: Bounce Slam GIF, clip 1, GIF, clip 2, GIF, clip 3, then repeat forever
+    (function () {
+      let gif = document.getElementById('crtGif');
+      const video = document.getElementById('crtVideo');
+      if (!gif || !video) return;
+
+      const GIF_MS = 3000; // length of bounce-slam-animated.gif
+      const clips = [
+        'assets/clip-1-duke-vs-silas.mp4',
+        'assets/clip-2-jett-vs-ivan.mp4',
+        'assets/clip-3-tag-team.mp4'
+      ];
+      let index = 0;
+      let phase = 'gif';
+      let timer = null;
+
+      function showGif() {
+        phase = 'gif';
+        video.pause();
+        video.classList.add('is-hidden');
+
+        // Swap in a fresh copy of the image so the GIF restarts from frame 1 (uses the cached file)
+        const fresh = gif.cloneNode(true);
+        gif.replaceWith(fresh);
+        gif = fresh;
+        gif.classList.remove('is-hidden');
+
+        // Start buffering the next clip while the GIF plays
+        video.src = clips[index];
+        video.load();
+
+        clearTimeout(timer);
+        timer = setTimeout(showClip, GIF_MS);
+      }
+
+      function showClip() {
+        phase = 'clip';
+        gif.classList.add('is-hidden');
+        video.classList.remove('is-hidden');
+        const attempt = video.play();
+        if (attempt && attempt.catch) attempt.catch(next);
+      }
+
+      function next() {
+        if (phase !== 'clip') return;
+        index = (index + 1) % clips.length;
+        showGif();
+      }
+
+      video.addEventListener('ended', next);
+      video.addEventListener('error', next);
+      showGif();
+    })();
 
     // Newsletter form — basic client-side validation
     const form      = document.getElementById('newsletterForm');
