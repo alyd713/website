@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy | Puku Games</title>
+
+  <meta name="description" content="Privacy Policy for Puku Games LLC and pukugames.net." />
+  <meta name="robots" content="noindex" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep:       #050512;
+      --bg-indigo:     #0B1B3D;
+      --cyan-neon:     #33E5FF;
+      --magenta-neon:  #FF1493;
+      --sunset-orange: #FF6E27;
+      --golden-rose:   #FF9E59;
+      --text-primary:  #F8FAFC;
+      --text-muted:    #94A3B8;
+      --glow-cyan:    0 0 8px #33E5FF, 0 0 20px #33E5FF55, 0 0 40px #33E5FF22;
+      --glow-magenta: 0 0 8px #FF1493, 0 0 20px #FF149355, 0 0 40px #FF149322;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--cyan-neon);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 5, 18, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(51, 229, 255, 0.15);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo-img {
+      height: 72px;
+      width: auto;
+      display: block;
+    }
+
+    .back-link {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--cyan-neon);
+      text-decoration: none;
+    }
+
+    .back-link::before {
+      content: '← ';
+    }
+
+    /* Content */
+    .policy-wrap {
+      padding: 72px 0 100px;
+    }
+
+    .policy-eyebrow {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--magenta-neon);
+      margin-bottom: 12px;
+    }
+
+    .policy-title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: clamp(28px, 5vw, 48px);
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+
+    .policy-meta {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 56px;
+    }
+
+    .policy-summary {
+      background: rgba(11, 27, 61, 0.7);
+      border: 1px solid rgba(51, 229, 255, 0.2);
+      border-left: 4px solid var(--cyan-neon);
+      border-radius: 8px;
+      padding: 24px 28px;
+      margin-bottom: 56px;
+      font-size: 16px;
+      color: var(--text-primary);
+      line-height: 1.65;
+    }
+
+    .policy-section {
+      margin-bottom: 48px;
+    }
+
+    .policy-section h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan-neon);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(51, 229, 255, 0.15);
+    }
+
+    .policy-section p {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .policy-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-section strong {
+      color: var(--text-primary);
+    }
+
+    .policy-note {
+      background: rgba(255, 110, 39, 0.08);
+      border: 1px solid rgba(255, 110, 39, 0.25);
+      border-radius: 6px;
+      padding: 16px 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 48px;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 40px 0;
+      border-top: 1px solid rgba(51, 229, 255, 0.1);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--cyan-neon);
+      text-decoration: none;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      text-align: right;
+    }
+
+    @media (max-width: 768px) {
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .footer-copy {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container" style="max-width:1160px;">
+      <div class="header-inner">
+        <a href="index.html" class="logo" aria-label="Puku Games — home">
+          <img src="assets/puku-games-logo-transparent.png" alt="Puku Games" class="logo-img" />
+        </a>
+        <a href="index.html" class="back-link">Back to site</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="policy-wrap">
+    <div class="container">
+
+      <p class="policy-eyebrow">Legal</p>
+      <h1 class="policy-title">Privacy Policy</h1>
+      <p class="policy-meta">Puku Games LLC &nbsp;·&nbsp; support@pukugames.net &nbsp;·&nbsp; Last updated: December 30, 2026</p>
+
+      <div class="policy-summary">
+        The only personal information we collect is your email address, and only if you sign up for our newsletter. We do not sell it, share it, or use it for anything you did not ask for. You can unsubscribe any time.
+      </div>
+
+      <div class="policy-section">
+        <h2>What we collect</h2>
+        <p><strong>If you subscribe to the newsletter:</strong> We collect your email address. That is all. We use it to send you development updates, playtest announcements, and news about Slam Circuit.</p>
+        <p><strong>If you just browse the site:</strong> We collect nothing that identifies you. We do not use tracking cookies, ad pixels, or analytics scripts.</p>
+      </div>
+
+      <div class="policy-section">
+        <h2>How we use it</h2>
+        <p>Your email address is used only to send the communications you signed up for. We will never use it for unrelated marketing, and we will never sell, rent, or trade it to anyone.</p>
+      </div>
+
+      <div class="policy-section">
+        <h2>Third-party services</h2>
+        <p>If we use a third-party email platform (such as Mailchimp, Buttondown, or Formspree) to send newsletters, your email address will be stored on their servers. Those services have their own privacy policies. We will update this section with the specific provider once the newsletter is fully configured.</p>
+      </div>
+
+      <div class="policy-section">
+        <h2>Your rights</h2>
+        <p>You can unsubscribe from the newsletter at any time using the unsubscribe link in any email we send, or by contacting us at <a href="mailto:support@pukugames.net">support@pukugames.net</a>.</p>
+        <p>If you are in the European Union, you have the right to access, correct, or delete any personal data we hold about you. Contact us at <a href="mailto:support@pukugames.net">support@pukugames.net</a> to make a request.</p>
+        <p>If you are a California resident, you have the right to know what personal information we have collected and to request its deletion under the CCPA. We do not sell personal information.</p>
+      </div>
+
+      <div class="policy-section">
+        <h2>Children</h2>
+        <p>This site is not directed at children under 13. We do not knowingly collect personal information from anyone under 13. If you believe we have done so by mistake, contact us at <a href="mailto:support@pukugames.net">support@pukugames.net</a> and we will delete it promptly.</p>
+      </div>
+
+      <div class="policy-section">
+        <h2>Changes to this policy</h2>
+        <p>If we make material changes we will update the date at the top of this page. Continued use of the site after changes are posted means you accept the updated policy.</p>
+      </div>
+
+      <div class="policy-section">
+        <h2>Contact</h2>
+        <p>Puku Games LLC<br>
+        <a href="mailto:support@pukugames.net">support@pukugames.net</a></p>
+      </div>
+
+      <div class="policy-note">
+        ⚠️ This policy covers Puku Games' current minimal data footprint. If analytics, a Steam backend, in-game data collection, or advertising are added in the future, this policy will need to be reviewed and updated.
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container" style="max-width:1160px;">
+      <div class="footer-inner">
+        <nav class="footer-links" aria-label="Footer links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="coming-soon.html">EULA / Terms</a>
+          <a href="coming-soon.html">Press Kit</a>
+          <a href="mailto:support@pukugames.net">support@pukugames.net</a>
+        </nav>
+        <p class="footer-copy">
+          &copy; 2026 Puku Games LLC. All rights reserved.<br>
+          Steam is a registered trademark of Valve Corporation.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

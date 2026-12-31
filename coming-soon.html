@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coming Soon | Puku Games</title>
+
+  <meta name="description" content="Coming soon from Puku Games." />
+  <meta name="robots" content="noindex" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep:       #050512;
+      --bg-indigo:     #0B1B3D;
+      --cyan-neon:     #33E5FF;
+      --magenta-neon:  #FF1493;
+      --sunset-orange: #FF6E27;
+      --golden-rose:   #FF9E59;
+      --text-primary:  #F8FAFC;
+      --text-muted:    #94A3B8;
+      --glow-cyan:    0 0 8px #33E5FF, 0 0 20px #33E5FF55, 0 0 40px #33E5FF22;
+      --glow-magenta: 0 0 8px #FF1493, 0 0 20px #FF149355, 0 0 40px #FF149322;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--cyan-neon);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 5, 18, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(51, 229, 255, 0.15);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+
+    .logo-img {
+      height: 72px;
+      width: auto;
+      display: block;
+    }
+
+    .back-link {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--cyan-neon);
+      text-decoration: none;
+    }
+
+    .back-link::before { content: '← '; }
+
+    /* Main */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Ambient glows */
+    main::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      left: -80px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(255, 20, 147, 0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    main::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      right: -80px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(51, 229, 255, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .coming-soon-wrap {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+    }
+
+    .coming-soon-eyebrow {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--magenta-neon);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .coming-soon-title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: clamp(36px, 7vw, 72px);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--cyan-neon) 0%, var(--magenta-neon) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 24px;
+    }
+
+    .coming-soon-sub {
+      font-size: 17px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 40px;
+    }
+
+    .coming-soon-sub span {
+      color: var(--text-primary);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      padding: 12px 28px;
+      background: transparent;
+      color: var(--cyan-neon);
+      border: 2px solid var(--cyan-neon);
+      box-shadow: var(--glow-cyan);
+      transition: background 0.2s, transform 0.15s;
+      text-decoration: none;
+    }
+
+    .back-btn:hover {
+      background: rgba(51, 229, 255, 0.1);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 32px 0;
+      border-top: 1px solid rgba(51, 229, 255, 0.1);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--cyan-neon);
+      text-decoration: none;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      text-align: right;
+    }
+
+    @media (max-width: 768px) {
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-copy { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" aria-label="Puku Games — home">
+          <img src="assets/puku-games-logo-transparent.png" alt="Puku Games" class="logo-img" />
+        </a>
+        <a href="index.html" class="back-link">Back to site</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="coming-soon-wrap">
+      <span class="coming-soon-eyebrow">Puku Games</span>
+      <h1 class="coming-soon-title">Coming Soon</h1>
+      <p class="coming-soon-sub">
+        This page is on its way.<br>
+        In the meantime, <span>sign up for updates</span> on the main page or reach us at <a href="mailto:support@pukugames.net">support@pukugames.net</a>.
+      </p>
+      <a href="index.html" class="back-btn">Back to Home</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <nav class="footer-links" aria-label="Footer links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="coming-soon.html">EULA / Terms</a>
+          <a href="coming-soon.html">Press Kit</a>
+          <a href="mailto:support@pukugames.net">support@pukugames.net</a>
+        </nav>
+        <p class="footer-copy">
+          &copy; 2026 Puku Games LLC. All rights reserved.<br>
+          Steam is a registered trademark of Valve Corporation.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
